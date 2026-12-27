@@ -4,6 +4,12 @@
 
 CommitCity visualizes public repositories as buildings in a procedural city. Enter a GitHub username, explore the towers, and see how repository activity shapes the skyline. A fictional demo is available without GitHub access.
 
+## Screenshots
+
+![CommitCity isometric skyline using fictional demo data](docs/screenshots/skyline.jpg)
+
+Local preview showing the fictional demo city.
+
 ## Explore the city
 
 - **Building height:** default-branch commit count, scaled relative to the busiest repository.
