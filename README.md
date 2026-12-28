@@ -1,26 +1,33 @@
 # CommitCity
 
-**Turn a GitHub profile into an interactive, isometric city skyline.**
+Turn a GitHub profile into an interactive city skyline. Explore your public repositories as towers, watch the streets come alive, and share your city.
 
-CommitCity visualizes public repositories as buildings in a procedural city. Enter a GitHub username, explore the towers, and see how repository activity shapes the skyline. A fictional demo is available without GitHub access.
+**[Open App →](https://commitcity-tau.vercel.app/)** · [Download ZIP](https://github.com/hey-itsaugust/CommitCity/archive/refs/heads/main.zip)
 
-## Screenshots
+![CommitCity skyline using fictional demo data](docs/screenshots/skyline.jpg)
 
-![CommitCity isometric skyline using fictional demo data](docs/screenshots/skyline.jpg)
+## Explore your city
 
-Local preview showing the fictional demo city.
+1. Enter any public GitHub username, or search for `demo` to try the fictional sample.
+2. Rotate, tilt and zoom the city; switch between day and night.
+3. Select a building for its repository details, or share your current view.
 
-## Explore the city
+| Skyline feature | Represents |
+| --- | --- |
+| Tower height | Default-branch commits |
+| Building color | Primary programming language |
+| Lit windows | Stars |
+| Pedestrians | Illustrative contributor counts |
+| Gray towers | Archived or inactive repositories |
 
-- **Building height:** default-branch commit count, scaled relative to the busiest repository.
-- **Colors:** the repository's primary programming language.
-- **Lit windows:** star count.
-- **Pedestrians:** contributor counts per repository, capped at 140 visible pedestrians. They are illustrative, not unique people.
-- **Gray towers:** archived repositories or repositories not pushed to for a year.
-- **Interactive controls:** drag to orbit and tilt, scroll or pinch to zoom, toggle day/night lighting, and select a tower to see repository stats and a GitHub link.
-- **Share:** copy a URL containing the username, camera angle, zoom, tilt and lighting. The recipient needs access to the hosted app.
+CommitCity shows up to 25 recently pushed public repositories. GitHub's unauthenticated API can rate-limit requests, so displayed counts may be incomplete. No sign-in or access token is required. This is a creative visualization, not a measure of developer skill.
+
+<details>
+<summary>Run locally and explore the source</summary>
 
 ## Run locally
+
+Download the ZIP and extract it, or clone this repository:
 
 ```bash
 git clone https://github.com/hey-itsaugust/CommitCity.git
@@ -28,35 +35,35 @@ cd CommitCity
 python -m http.server 8000
 ```
 
-Open http://localhost:8000 in your browser. No installation, build tools, server-side runtime or API key is required. Search for `demo` to view the sample skyline; use a real GitHub username to query public repositories.
+Open http://localhost:8000. No installation, build tools, server-side runtime or API key is required.
 
 ## How it works
 
-CommitCity uses vanilla JavaScript, HTML, CSS and Canvas 2D to draw an isometric city with procedural building textures, lighting, streets and an animated pedestrian overlay. The app reads publicly available repository and aggregate activity data directly from the GitHub REST API.
+Vanilla JavaScript, HTML, CSS and Canvas 2D render the procedural isometric city, building textures, lighting, streets and pedestrian overlay. The browser reads public repository metadata and aggregate activity directly from the GitHub REST API.
 
 ```text
-index.html    # Interface and styles
-city.js       # Rendering, layout, interaction and GitHub API access
-dm.woff2      # Locally bundled DM Sans font
-LICENSE.txt   # Font's original SIL Open Font License notice
-LICENSE       # MIT license for CommitCity's original source
-README.md     # Project documentation
+index.html   # Interface and styles
+city.js      # Rendering, layout, interaction and GitHub API
+dm.woff2     # Bundled DM Sans font
+LICENSE.txt  # Original font license notice
+docs/        # Screenshots
+LICENSE      # MIT license for the original source
 ```
 
-## Data, privacy and limitations
+- Tower heights scale relative to the busiest repository's default-branch commits.
+- The pedestrian overlay is limited to 140 visible characters; it doesn't represent unique people.
+- Archived repos or those not pushed to for a year display as gray towers.
+- Share links include the username, camera angle, zoom, tilt and lighting; recipients need access to the hosted app.
+- GitHub rate limits may produce partial counts or prevent larger cities from loading. Unknown counts are marked incomplete rather than presented as exact.
+- Complete results are cached in session storage for ten minutes. Private repository access, authentication and access tokens are not requested.
+- The demo is fictional. Contributor counts may overlap, and commits and stars do not measure skill or provide comprehensive GitHub analytics.
 
-- The app fetches up to **25 recently pushed public repositories** per username, and obtains available commit and contributor counts from GitHub.
-- GitHub's unauthenticated API has rate limits; a larger city may show partial counts or fail to load when the limit is reached. Unknown counts are shown as incomplete rather than represented as exact numbers.
-- No private repositories, account authentication or personal access tokens are requested. Successful complete results are cached in session storage for ten minutes.
-- Repository contributor counts can overlap, and commit counts and stars are not a measure of a person's skill. The city is a creative visualization, not a comprehensive GitHub analytics report.
-- The demo uses fictional repository data and does not represent a real GitHub account.
+Ideas, [issues](https://github.com/hey-itsaugust/CommitCity/issues) and pull requests are welcome. For bug reports include browser and reproduction steps; do not share access tokens or private repository details.
 
-## Contributing
-
-Ideas, issues and pull requests are welcome. If reporting an issue, include your browser and reproduction steps; do not share access tokens or private repository information.
+</details>
 
 ## License
 
-The original application source is available under the [MIT License](LICENSE). DM Sans retains its [SIL Open Font License notice](LICENSE.txt).
+[MIT License](LICENSE). The bundled DM Sans font retains its [SIL Open Font License notice](LICENSE.txt).
 
-Built with AI assistance by [August](https://github.com/hey-itsaugust).
+Made with AI assistance by [August](https://github.com/hey-itsaugust).
