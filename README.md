@@ -22,6 +22,12 @@ Turn a GitHub profile into an interactive city skyline. Explore your public repo
 
 CommitCity shows up to 25 recently pushed public repositories. GitHub's unauthenticated API can rate-limit requests, so displayed counts may be incomplete. No sign-in or access token is required. This is a creative visualization, not a measure of developer skill.
 
+## Support this project
+
+CommitCity is free and open source. If it helps you, buying me a flower is an optional way to support more free tools.
+
+<a href="https://www.buymeacoffee.com/itsaugust"><img src="support-flower.svg" alt="Buy me a flower — support August" width="160"></a>
+
 <details>
 <summary>Run locally and explore the source</summary>
 
